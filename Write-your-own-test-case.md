@@ -12,7 +12,7 @@ If one of these commands does not return a version number, please follow one of 
 * Mac: https://docs.docker.com/docker-for-mac/install/
 * Windows: https://docs.docker.com/docker-for-windows/install/
 
-## Test case
+## Example test case
 ### Clone the repo
 ```
 git clone git@github.com:canitrust/backend.git
@@ -80,23 +80,6 @@ Here, the following steps are happening:
 
 The test result numbers assigned will later decide in which colour the test result will be displayed in the frontend.
 
-### Preparations for your own test case
-Create a new test case file:
-```
-cd testcases
-touch mynewtestcase.py
-```
-
-Then open the file `map.json` and give your test case a unique number:
-```json
-...
-    "23": {
-        "modulename": "case23",
-        "filename": "mynewtestcase.py"
-    },
-...
-```
-
 ### Run the example locally
 To spin up the test environment and take the example code for a run locally, do the following:
 ```
@@ -115,7 +98,25 @@ driver exited with code 0
 ```
 Congratulations, you ran your first local test.
 
-### Write your own test case
+## Write your own test case
+### Preparations for your own test case
+Create a new test case file:
+```
+cd testcases
+touch mynewtestcase.py
+```
+
+Then open the file `map.json` and give your test case a unique number:
+```json
+...
+    "23": {
+        "modulename": "case23",
+        "filename": "mynewtestcase.py"
+    },
+...
+```
+
+# Test case code
 Now let's write some code! Open your test case file in your favourite editor:
 ```
 vim mynewtestcase.py
