@@ -97,6 +97,24 @@ Then open the file `map.json` and give your test case a unique number:
 ...
 ```
 
+### Run the example locally
+To spin up the test environment and take the example code for a run locally, do the following:
+```
+cd ..
+bash -c './test-local.sh -t 6'
+```
+
+This will build all the necessary docker containers You should see some output similar to this:
+```
+driver        | Running test with local pre-defined driver!
+driver        | Testcase number: 6, running local geckodriver
+driver        | Successfully run testcase: Case 6, result:
+driver        |  {"isBeta": false, "platform": "Ubuntu(Linux)", "result": 3, "testCaseNum": 6, "date": "2019-05-28T08:54:31Z", "elapsedTime": 9.764208555221558, "data": {"data_cookies": [{"value": "value1", "path": "/", "domain": ".test-canitrust.com", "name": "cookie1", "secure": false, "httpOnly": false}, {"value": "value2", "path": "/", "domain": ".test-canitrust.com", "name": "cookie0", "secure": false, "httpOnly": false}]}, "os_version": "16.04", "browser": "Firefox/Gecko", "version": "latest"}
+driver        | Finished running locally!
+driver exited with code 0
+```
+Congratulations, you ran your first local test.
+
 ### Write your own test case
 Now let's write some code! Open your test case file in your favourite editor:
 ```
