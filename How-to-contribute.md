@@ -1,4 +1,3 @@
-# How to contribute?
 CanITrust.in is designed in a way that makes it as easy as possible for anyone to contribute their own test cases. Let's see how:
 
 ## I want to write my own code!
