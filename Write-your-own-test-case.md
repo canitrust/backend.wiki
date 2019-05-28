@@ -19,24 +19,12 @@ git clone git@github.com:canitrust/backend.git
 cd backend
 ```
 
-### Preparations
-Our test cases are located in the `testcases` directory. Create a new test case file there:
+### Example code
+Our test cases are located in the `testcases` directory. 
 ```
 cd testcases
-touch mynewtestcase.py
 ```
 
-Then open the file `map.json` and give your test case a unique number:
-```json
-...
-    "23": {
-        "modulename": "case23",
-        "filename": "mynewtestcase.py"
-    },
-...
-```
-
-### Example code
 It makes sense to first check out the structure of an existing test case, e.g.
 ```
 cat case6.py
@@ -91,6 +79,23 @@ Here, the following steps are happening:
 2. Check whether its value is 'value1'. if yes, the test result is `2`. Otherwise, the test result is `3`.
 
 The test result numbers assigned will later decide in which colour the test result will be displayed in the frontend.
+
+### Preparations for your own test case
+Create a new test case file:
+```
+cd testcases
+touch mynewtestcase.py
+```
+
+Then open the file `map.json` and give your test case a unique number:
+```json
+...
+    "23": {
+        "modulename": "case23",
+        "filename": "mynewtestcase.py"
+    },
+...
+```
 
 ### Write your own test case
 Now let's write some code! Open your test case file in your favourite editor:
