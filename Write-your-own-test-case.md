@@ -104,7 +104,7 @@ cd ..
 bash -c './test-local.sh -t 6'
 ```
 
-This will build all the necessary docker containers You should see some output similar to this:
+This will build all the necessary docker containers and start them. You should see some output similar to this:
 ```
 driver        | Running test with local pre-defined driver!
 driver        | Testcase number: 6, running local geckodriver
