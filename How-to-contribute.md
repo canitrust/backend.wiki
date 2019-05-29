@@ -7,7 +7,7 @@ few days.
 It's really easy, see [here](/canitrust/backend/wiki//Write-your-own-test-case) for detailed instructions.
 
 ## Python? HTML? No idea what that means!
-Don't worry, we got you covered! If you have a kickass test case you would like us to include, but don't know how, just describe it to us! Go to [our issues page](https://github.com/canitrust/backend/issues) and tell us what you would like have tested. We will then check it out, consider it and write the test ourselves.
+Don't worry, we got you covered! If you have a kickass test case you would like us to include, but don't know how, just describe it to us! Go to [our Issues page](https://github.com/canitrust/backend/issues) and tell us what you would like have tested. We will then check it out, consider it and write the test ourselves.
 
 ## I found a bug in your code / your site!
-Great! Please also head over to [our issues page](https://github.com/canitrust/backend/issues) and file a bug. We will try to fix it as soon as possible!
+Great! Please also head over to [our Issues page](https://github.com/canitrust/backend/issues) and file a bug. We will try to fix it as soon as possible!
