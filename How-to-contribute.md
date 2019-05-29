@@ -1,7 +1,7 @@
 CanITrust.in is designed in a way that makes it as easy as possible for anyone to contribute their own test cases. Let's see how:
 
 ## I want to write my own code!
-Be our guest! Please fork this repo and write your own test case with just a few lines of python and html code. You can test your script locally and if it works, prepare a pull request for us. We will then review the request, integrate it into our code base and run the tests with our backend. The results should then appear in the frontend in just a
+Be our guest! Please fork this repo and write your own test case with just a few lines of Python and HTML code. You can test your script locally and if it works, prepare a pull request for us. We will then review the request, integrate it into our code base and run the tests with our backend. The results should then appear in the frontend in just a
 few days.
 
 It's really easy, see [here](/canitrust/backend/wiki//Write-your-own-test-case) for detailed instructions.
