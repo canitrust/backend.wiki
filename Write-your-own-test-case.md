@@ -2,7 +2,7 @@ Follow these steps to write your own test case and contribute it to CanITrust.in
 
 ## Preparation
 ### Docker host
-To be able to locally run the test case and make sure your code runs, you will need a local docker and docker-compose installation. To test whether you have docker installed, enter
+To be able to locally run the test cases and make sure your code runs, you will need a local docker and docker-compose installation. To test whether you have docker installed, enter
 ```
 docker --version
 docker-compose --version
@@ -44,7 +44,7 @@ class Case6(TestCase):
         self.testCaseNum = 6
 ```
 
-The interesting parts are the method `executeTest()` where we implement the actual test using selenium:
+The interesting part is the method `executeTest()` where we implement the actual test using Selenium:
 ```python
     def executeTest(self, webDriver):
         webDriver.get("https://ssl.test-canitrust.com")
@@ -59,9 +59,9 @@ As you can see, the test case performs the following steps:
 2. Wait until the page is loaded.
 3. Get the cookies set by the page.
 4. Close the webdriver.
-5. Pass the cookies as test result to the evaluation step by setting them to `self.data`.
+5. Pass the cookies as test results to the evaluation step by setting them to `self.data`.
 
-The other interesting part is the method `evaluate()` where we convert the test data into a test result:
+Another interesting part is the method `evaluate()` where we convert the test data into test results:
 ```python
     def evaluate(self):
         result = 0
@@ -99,7 +99,7 @@ driver exited with code 0
 Congratulations, you ran your first local test.
 
 ## Write your own test case
-### Preparations for your own test case
+### Preparation for your own test case
 Create a new test case file:
 ```
 cd testcases
