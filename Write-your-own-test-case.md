@@ -6,7 +6,7 @@ Follow these steps to write your own test case and contribute it to CanITrust.in
 
 To be able to locally run the test cases and make sure your code runs, you will need a local docker and docker-compose installation. To test whether you have docker installed, enter
 
-```shell
+```
 docker --version
 docker-compose --version
 ```
@@ -21,7 +21,7 @@ If one of these commands does not return a version number, please follow one of 
 
 ### Clone the repo
 
-```shell
+```
 git clone git@github.com:canitrust/backend.git
 cd backend
 ```
@@ -30,13 +30,13 @@ cd backend
 
 Our test cases are located in the `testcases` directory.
 
-```shell
+```
 cd testcases
 ```
 
 It makes sense to first check out the structure of an existing test case, e.g.
 
-```shell
+```
 cat case6.py
 ```
 
@@ -100,14 +100,14 @@ The test result numbers assigned will later decide in which colour the test resu
 
 To spin up the test environment and take the example code for a run locally, do the following:
 
-```shell
+```
 cd ..
 ./driver.sh runlocal -t 6
 ```
 
 This will build all the necessary docker containers and start them. You should see some output similar to this:
 
-```shell
+```
 Creating network "backend_default" with the default driver
 2019-12-10 06:43:33,307 - __main__ - INFO - Run Test Cases
 2019-12-10 06:43:33,316 - __main__ - INFO - Environment: Local
@@ -135,7 +135,7 @@ Congratulations, you ran your first local test.
 
 Create a new test case file:
 
-```shell
+```
 cd testcases
 touch mynewtestcase.py
 ```
@@ -156,7 +156,7 @@ Then open the file `map.json` and give your test case a unique number:
 
 Now let's write some code! Open your test case file in your favourite editor:
 
-```shell
+```
 vim case23.py
 ```
 
@@ -187,7 +187,7 @@ class Case23(TestCase):
         self.result = 1
 ```
 As you can see, the test case tests ... nothing. :) We just load a page, wait until it has finished loading and then return some non-sense data. But we don't judge here! You can even run the most non-sensical test case:
-```shell
+```
 ./driver.sh runlocal -t 23
 
 [...]
@@ -200,7 +200,7 @@ As you can see, the test case tests ... nothing. :) We just load a page, wait un
 
 ### Our own test host
 As you saw in the above example, we used an already existing test host `plain.test-canitrust.com`. For most test cases though, we need our own test host. Let's create one! Open the Apache configuration:
-```shell
+```
 vim test_app/src/config/httpd-canitrust.conf
 ```
 and add our own host:
@@ -215,7 +215,7 @@ and add our own host:
 As you can see, we added a new host called `demo.test-canitrust.com` and pointed the document root to a specific folder which will later contain the HTML files and other resources. Make sure to always use the `test-canitrust.com` domain or otherwise our included DNS server will not know where to point the selenium driver.
 
 Speaking about HTML: Let's create a new HTML file for our host:
-```shell
+```
 vim test_app/http/demo.html
 ```
 and add the following code:
@@ -272,7 +272,7 @@ Here, a few things happen:
 3. in the `evaluate()` method, we then check if the content is as expected and return `result=1` in that case or `result=0` otherwise.
 
 Now we can run the testcase again:
-```shell
+```
 ./driver.sh runlocal -t 23
 
 [...]
@@ -286,7 +286,7 @@ Et voila, your first complete test case! :confetti_ball::confetti_ball::confetti
 
 ### Pull request
 With just changing 2 files and creating 2 new ones, you can wrap a nice PR for us:
-```shell
+```
 git add --all                                           
 git status
 
