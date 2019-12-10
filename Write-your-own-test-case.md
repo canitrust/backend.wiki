@@ -31,7 +31,7 @@ cd backend
 Our test cases are located in the `testcases` directory.
 
 ```
-cd testcases
+cd driver/testcases
 ```
 
 It makes sense to first check out the structure of an existing test case, e.g.
@@ -136,8 +136,8 @@ Congratulations, you ran your first local test.
 Create a new test case file:
 
 ```
-cd testcases
-touch mynewtestcase.py
+cd driver/testcases
+touch case23.py
 ```
 
 Then open the file `map.json` and give your test case a unique number:
@@ -216,7 +216,7 @@ As you can see, we added a new host called `demo.test-canitrust.com` and pointed
 
 Speaking about HTML: Let's create a new HTML file for our host:
 ```
-vim test_app/http/demo.html
+vim test_app/src/http/demo.html
 ```
 and add the following code:
 ```html
