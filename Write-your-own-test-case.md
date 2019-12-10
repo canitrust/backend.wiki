@@ -84,17 +84,28 @@ The test result numbers assigned will later decide in which colour the test resu
 To spin up the test environment and take the example code for a run locally, do the following:
 ```
 cd ..
-bash -c './test-local.sh -t 6'
+./driver.sh runlocal -t 6
 ```
 
 This will build all the necessary docker containers and start them. You should see some output similar to this:
 ```
-driver        | Running test with local pre-defined driver!
-driver        | Testcase number: 6, running local geckodriver
-driver        | Successfully run testcase: Case 6, result:
-driver        |  {"isBeta": false, "platform": "Ubuntu(Linux)", "result": 3, "testCaseNum": 6, "date": "2019-05-28T08:54:31Z", "elapsedTime": 9.764208555221558, "data": {"data_cookies": [{"value": "value1", "path": "/", "domain": ".test-canitrust.com", "name": "cookie1", "secure": false, "httpOnly": false}, {"value": "value2", "path": "/", "domain": ".test-canitrust.com", "name": "cookie0", "secure": false, "httpOnly": false}]}, "os_version": "16.04", "browser": "Firefox/Gecko", "version": "latest"}
-driver        | Finished running locally!
-driver exited with code 0
+Creating network "backend_default" with the default driver
+2019-12-10 06:43:33,307 - __main__ - INFO - Run Test Cases
+2019-12-10 06:43:33,316 - __main__ - INFO - Environment: Local
+2019-12-10 06:43:33,317 - __main__ - INFO - List test cases:['6']
+2019-12-10 06:43:33,318 - __main__ - INFO - AMOUNT_LOCAL_TESTS:1
+2019-12-10 06:43:33,318 - __main__ - INFO - LOCAL_TESTS:['6']
+2019-12-10 06:43:33,322 - __main__ - DEBUG - Wait for dns_server and test_app containers up...
+[...]
+2019-12-10 06:43:42,970 - __main__ - INFO - Local tests running OK: ['6']
+2019-12-10 06:43:42,971 - __main__ - INFO - Local tests running Fail: []
+2019-12-10 06:43:42,972 - __main__ - INFO - (*) TEST SUMMARY
++--------+---------------+---------+---------+--------+----------------------------------------------------------------+
+| Case # |    Browser    | Version | Elapsed | Result |                          Data                                  |
++--------+---------------+---------+---------+--------+----------------------------------------------------------------+
+|   6    | Firefox/Gecko |  latest |   0.8   |   3    | {'data_cookies': [{'name': 'cookie1', 'value': 'value1',...}]} |
++--------+---------------+---------+---------+--------+----------------------------------------------------------------+
+Driver DONE
 ```
 Congratulations, you ran your first local test.
 
