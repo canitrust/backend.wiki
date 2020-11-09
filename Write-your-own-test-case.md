@@ -40,7 +40,7 @@ It makes sense to first check out the structure of an existing test case, e.g.
 cat case6.py
 ```
 
-Each test case needs to import and subclass the base test case and have an `__init__` method:
+Each test case needs to import and subclass the base test case and have an `__init__` method. Class name and `testCaseNum` correspond to the number of the test case:
 
 ```python
 from testcases.testCase import TestCase
