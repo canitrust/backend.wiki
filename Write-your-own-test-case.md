@@ -50,11 +50,11 @@ from selenium.webdriver.common.by import By
 from helper import Logger
 logger = Logger(__name__).logger
 
-class **Case6**(TestCase):
+class Case6(TestCase):
 
     def __init__(self):
         TestCase.__init__(self)
-        self.testCaseNum = **6**
+        self.testCaseNum = 6
 ```
 
 The interesting part is the method `executeTest()` where we implement the actual test using Selenium:
