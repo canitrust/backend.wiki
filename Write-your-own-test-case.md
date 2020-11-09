@@ -17,7 +17,7 @@ If one of these commands does not return a version number, please follow one of 
 - Mac: https://docs.docker.com/docker-for-mac/install/
 - Windows: https://docs.docker.com/docker-for-windows/install/
 
-## Example test case
+## Look at the code
 
 ### Clone the repo
 
@@ -26,7 +26,7 @@ git clone git@github.com:canitrust/backend.git
 cd backend
 ```
 
-### Example code
+### Test case structure
 
 Our test cases are located in the `testcases` directory.
 
@@ -43,16 +43,18 @@ cat case6.py
 Each test case needs to import and subclass the base test case and have an `__init__` method:
 
 ```python
-from testCase import TestCase
+from testcases.testCase import TestCase
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.common.by import By
+from helper import Logger
+logger = Logger(__name__).logger
 
-class Case6(TestCase):
+class **Case6**(TestCase):
 
     def __init__(self):
         TestCase.__init__(self)
-        self.testCaseNum = 6
+        self.testCaseNum = **6**
 ```
 
 The interesting part is the method `executeTest()` where we implement the actual test using Selenium:
