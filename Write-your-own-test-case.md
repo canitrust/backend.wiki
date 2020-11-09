@@ -57,7 +57,7 @@ class Case6(TestCase):
         self.testCaseNum = 6
 ```
 
-The interesting part is the method `executeTest()` where we implement the actual test using Selenium:
+The interesting part is the method `executeTest()` where we implement the actual test using [Selenium webdriver for Python](https://pythonspot.com/selenium-webdriver/):
 
 ```python
     def executeTest(self, webDriver):
