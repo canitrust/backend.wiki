@@ -44,6 +44,7 @@ If you want to add an additional host, create another entry here, as done for `a
 Furthermore, you must create a file with the name of your new host. The file must have the following content:
 
 ```
+cat ./dns/alternative-canitrust.com
 $TTL	604800
 @	IN	SOA	localhost. root.localhost. (
 			      2		; Serial
