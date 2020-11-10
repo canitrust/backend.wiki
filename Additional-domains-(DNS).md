@@ -1,5 +1,3 @@
-## Preparation
-
 Usually our test cases target sites of a subdomain of `test-canitrust.com`. However, some test cases might require access to additional hosts. It is possible to add new hosts to the DNS container. In the DNS folder of the CIT backend you find the following files:
 
 ```
