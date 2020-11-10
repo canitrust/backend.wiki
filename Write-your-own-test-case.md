@@ -219,6 +219,8 @@ and add our own host:
 ```
 As you can see, we added a new host called `demo.test-canitrust.com` and pointed the document root to a specific folder which contains HTML files and other resources. Make sure to always use the `test-canitrust.com` domain or otherwise our included DNS server will not know where to point the selenium driver.
 
+### Custom HTML pages
+
 Speaking about HTML: Let's create a new HTML file for our host:
 ```
 vim test_app/src/http/demo.html
@@ -234,7 +236,9 @@ and add the following code:
   </body>
 </html>
 ```
-From now on, our test server will serve this HTML file under `http://demo.test-canitrust.com/demo.html`. :tada::tada::tada:
+From now on, our test server will serve this HTML file under `http://demo.test-canitrust.com/demo.html`.
+
+You are also create PHP pages, for example to reflect parameters or set responses headers dynamically.
 
 ### Fixing the test case
 Now that we have a fancy demo host with some content, we can update our testcase to be more meaningful:
