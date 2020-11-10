@@ -238,7 +238,7 @@ and add the following code:
 ```
 From now on, our test server will serve this HTML file under `http://demo.test-canitrust.com/demo.html`.
 
-You are also create PHP pages, for example to reflect parameters or set responses headers dynamically.
+You are also create PHP pages, for example to reflect parameters or set response headers dynamically.
 
 ### Fixing the test case
 Now that we have a fancy demo host with some content, we can update our testcase to be more meaningful:
