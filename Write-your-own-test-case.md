@@ -163,12 +163,14 @@ Now let's write some code! Open your test case file in your favourite editor:
 vim case23.py
 ```
 
-and start with a very basic (and stupid) test case:
+and start with a very basic test case:
 ```python
 from testcases.testCase import TestCase
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.common.by import By
+from helper import Logger
+logger = Logger(__name__).logger
 
 class Case23(TestCase):
 
@@ -189,7 +191,7 @@ class Case23(TestCase):
     def evaluate(self):
         self.result = 1
 ```
-As you can see, the test case tests ... nothing. :) We just load a page, wait until it has finished loading and then return some non-sense data. But we don't judge here! You can even run the most non-sensical test case:
+This example test case actually tests nothing. It just loads a page, wait until it has finished loading and then return some non-sense data. However, if it got executed successfully you should see the following output:
 ```
 ./driver.sh runlocal -t 23
 
