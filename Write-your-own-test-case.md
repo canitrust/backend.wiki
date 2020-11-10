@@ -217,7 +217,7 @@ and add our own host:
 </VirtualHost>
 [...]
 ```
-As you can see, we added a new host called `demo.test-canitrust.com` and pointed the document root to a specific folder which contains HTML files and other resources. Make sure to always use the `test-canitrust.com` domain or otherwise our included DNS server will not know where to point the selenium driver.
+As you can see, we added a new host called `demo.test-canitrust.com` and pointed the document root to a specific folder which contains HTML files and other resources. Make sure to always use the `test-canitrust.com` domain or otherwise our included DNS server will not know where to point the selenium driver. If required, you can [add new hosts to the DNS server](https://github.com/canitrust/backend/wiki/Additional-domains-(DNS)).
 
 ### Custom HTML pages
 
