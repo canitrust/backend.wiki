@@ -107,7 +107,8 @@ cd ..
 ./driver.sh runlocal -t 6
 ```
 
-This will build all the necessary docker containers and start them. You should see some output similar to this:
+This will build all the necessary docker containers and start them. Note: Your ports 8080 and 8081 must be unused (compare `docker-compose.local.yml`).
+You should see some output similar to this:
 
 ```
 Creating network "backend_default" with the default driver
