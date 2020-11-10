@@ -57,7 +57,7 @@ class Case6(TestCase):
         self.testCaseNum = 6
 ```
 
-The interesting part is the method `executeTest()` where we implement the actual test using [Selenium webdriver for Python](https://pythonspot.com/selenium-webdriver/):
+The actual test is defined in the method `executeTest()` using [Selenium webdriver for Python](https://pythonspot.com/selenium-webdriver/):
 
 ```python
     def executeTest(self, webDriver):
@@ -69,7 +69,7 @@ The interesting part is the method `executeTest()` where we implement the actual
         return 1
 ```
 
-As you can see, the test case performs the following steps:
+This example test case performs the following steps:
 
 1. Call the URL `https://ssl.test-canitrust.com`.
 2. Wait until the page is loaded.
@@ -77,7 +77,7 @@ As you can see, the test case performs the following steps:
 4. Close the webdriver.
 5. Pass the cookies as test results to the evaluation step by setting them to `self.data`.
 
-Another interesting part is the method `evaluate()` where we convert the test data into test results:
+In the final step, we convert the test data into test result in the method `evaluate()`:
 
 ```python
     def evaluate(self):
