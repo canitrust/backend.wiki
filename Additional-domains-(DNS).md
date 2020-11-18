@@ -57,4 +57,15 @@ alternative-canitrust.com.          IN      CNAME test_app.
 *.alternative-canitrust.com.          IN      CNAME test_app.
 ```
 
+As a last step, add a new COPY command to the dns/Dockerfile, which copies your new DNS file to the docker container:
+
+```
+FROM coredns/coredns:1.6.4
+
+COPY Corefile ./Corefile
+COPY noexample.mgm ./noexample.mgm
+COPY test-canitrust.com ./test-canitrust.com
+COPY alternative-canitrust.com ./alternative-canitrust.com
+```
+
 **Note:** The wildcard TLS certificate supported by CIT is only valid for subdomains of `test-canitrust.com`. Furthermore, we would like to keep as much tests as possible working under `test-canitrust.com` for the sake of clarity.
