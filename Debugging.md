@@ -24,5 +24,5 @@ When this command got executed, no further output is displayed. The debugging in
 
 ##### Step 3: Attach IDE debugger
 In Visual Code open your test case file, e.g. case9.py. Add a breakpoint were needed.
-Then click _Run and Debug_ and select _Remote Attach_. There proceed with the default settings (host:_localhost_, port:_5678_). Then the test execution proceeds until the breakpoint is reached.
+Then click _Run and Debug_ and select _Remote Attach_. There proceed with the default settings (host: _localhost_, port: _5678_). Then the test execution proceeds until the breakpoint is reached.
 
