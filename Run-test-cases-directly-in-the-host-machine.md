@@ -2,7 +2,7 @@ The CanITrust Backend is designed to run all Selenium tests in a Docker-containe
 
 ### Steps to run Selenium tests directly in the host machine
 ##### Step 0: run the `test_app`
-The `test_app` needs to be started before the Backend runs. In the CIT backend folder run the following command:
+The `test_app` needs to be started before the `driver` runs. In the CIT backend folder run the following command:
 `docker-compose -f docker-compose.local.yml up -d`. This command starts the `test_app` and the `dns_server`.
 ```
 > docker-compose -f docker-compose.local.yml up -d
@@ -25,6 +25,7 @@ logger.debug('Wait for dns_server and test_app containers up...')
 # os.system('echo "nameserver {}" > /etc/resolv.conf'.format(socket.gethostbyname('dns_server')))
 logger.debug('Dns_server and test_app containers already up...')
 ```
+If not being disabled, the `check_connect` commands in the code snippet above will never succeeds as the `dns_server` and `test_app` hostname won't be resolvable in your host machine. The script would be terminated when the timeout exception is thrown after ~60s.
 
 ##### Step 3: prepare the python environment
 Some dependencies need to be installed for the python scripts to run properly. This can be done by running the following command:
@@ -36,10 +37,10 @@ pip install -r driver/requirements.txt
 ##### Step 4: prepare the webdriver
 When running in "Docker container" mode, the Backend's Selenium tests use a web-driver (Geckodriver), which is available in the `driver` Docker container. In order to run Selenium tests in your host machine, we will need to set up a web-driver in the host machine as well. 
 The steps to setup a web-driver are different for different operation systems but the final goal is to have a `geckodriver` available in your system `path`. The binary of `geckodriver` can be downloaded from [here](https://github.com/mozilla/geckodriver).
-Beside `geckodriver`, other web-drivers can also be used (e.g. `chromedriver`). In that case, the web-driver profile in `driver/testcases/testCase.py` needs to be updated accordingly.
+Apart from `geckodriver`, other web-drivers can also be used (e.g. `chromedriver`). In that case, the web-driver profile in `driver/testcases/testCase.py` needs to be updated accordingly.
 
 ##### Step 5: run the test!
-After the above steps are taken, the Selenium tests can be run in your host machine, for example:
+After the above steps are taken, the Selenium tests are ready to be run directly in your host machine, for example:
 ```
 python3 driver/driver_cli.py runlocal -t 38
 ```
@@ -49,7 +50,7 @@ options.add_argument("--headless")
 ```
 
 ### Debugging
-It is possible to debug the test script with `debugpy`. You can enable it by running the test with the following command (instead of the command shown in step 5.):
+It is possible to debug the test script with `debugpy`. You can enable this module by running the test with the following command (instead of the command shown in step 5.):
 ```
 python3 -m debugpy --listen 127.0.0.1:5678 --wait-for-client driver/driver_cli.py runlocal -t 38
 ```
@@ -57,7 +58,7 @@ python3 -m debugpy --listen 127.0.0.1:5678 --wait-for-client driver/driver_cli.p
 
 ### Troubleshooting
 ##### A dependency is not available
-In step 5., if running the test results in `No module named <module-name>`, we need to verify if step 3. has been done correctly. Sometimes, due to version conflict, using the `pip install` command does not install the dependencies in the correct python environment. It is, therefore, recommended to try installing dependencies again using this command:
+In step 5., if running the test throws the error: `No module named <module-name>`, we need to verify if step 3. has been done correctly. Sometimes, due to python-version conflict, using the `pip install` command does not install the dependencies in the correct python environment. It is, therefore, recommended to try installing dependencies again using this command:
 ```
 python3 -m pip install -r driver/requirements.txt --user
 ```
@@ -66,10 +67,10 @@ python3 -m pip install -r driver/requirements.txt --user
 When testing the `test_app` using `https`, the self-signed SSL certificate used in the `test_app` will not be trusted by your host machine by default. You can decide whether to "trust" the root CA (available in `test_app/src/certs-local`) or run "https" testcase in the Docker-container environment, where this CA should be trusted by default.
 
 ##### Connection failure
-The web-driver is spawned successfully but it exits immediately with an exception similar to:
+If the web-driver is spawned successfully but it exits immediately with an exception similar to:
 ```
 Reached error page: about:neterror?e=connectionFailure&u=https%3A//cors-cache-misc.test-canitrust.com/website-jwt-co-xhr.html&c=UTF-8&d=Firefox%20can%E2%80%99t%20establish%20a%20connection%20to%20the%20server%20at%20cors-cache-misc.test-canitrust.com.
 ```
 This indicates that the browser couldn't reach the `test_app`. Please check the following points:
 - the `test_app` has been started correctly (step 0)
-- the Selenium test script uses the correct port mapping of the `test_app`. The default mapping configuration in the `docker-compose.local.yml` maps port 80 of the `test_app` to port `8080` on your host machine. If you want to access the `test_app` via your `127.0.0.1` IP, it is necessary to use port `8080`. Therefore, the test script must open `http://test-canitrust.com:8080` instead of `http://test-canitrust.com` (port 80).
+- the Selenium test script uses the correct port mapping of the `test_app`. The default mapping configuration in the `docker-compose.local.yml` file maps port 80 of the `test_app` to port `8080` on your host machine. If you want to access the `test_app` via your `127.0.0.1` IP, it is necessary to use port `8080`. Therefore, the test script must open `http://test-canitrust.com:8080` instead of `http://test-canitrust.com` (port 80).
