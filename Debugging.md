@@ -23,6 +23,6 @@ The end of the command described which test case gets executed (e.g. `-t 9`).
 When this command got executed, no further output is displayed. The debugging interface is waiting for a debugger to attach.
 
 ##### Step 3: Attach IDE debugger
-In Visual Code open your test case file, e.g. case9.py. Add a breakpoint were needed.
+In Visual Studio Code open your test case file, e.g. case9.py. Add a breakpoint were needed.
 Then click _Run and Debug_ and select _Remote Attach_. There proceed with the default settings (host: _localhost_, port: _5678_). Then the test execution proceeds until the breakpoint is reached.
 
